@@ -12,10 +12,480 @@ const koCell = (text: string, url?: string): PrivacyPolicyTableCell => ({
     url,
 });
 
+// Korean + English documents; pt-BR visitors are shown the English text.
+const koEn = (ko: string, en: string): LocalizedText => ({
+    ko,
+    en,
+    "pt-BR": en,
+});
+
+const koEnCell = (ko: string, en: string, url?: string): PrivacyPolicyTableCell => ({
+    text: koEn(ko, en),
+    url,
+});
+
 export const privacyPolicies: PrivacyPolicy[] = [
+    {
+        slug: "dice-mercenaries",
+        appName: koEn("주사위 용병단", "Dice Mercenaries"),
+        projectId: "dice-mercenaries",
+        supportedLocales: ["ko", "en"],
+        summary: koEn(
+            "별도 회원가입 계정 없이 게임 진행은 기기(웹은 브라우저)에만 저장하며, 광고·결제·이용 분석에 필요한 최소한의 정보만 처리하고 개인정보를 판매하지 않습니다.",
+            "There is no sign-up account. Game progress stays on your device (in the browser on the web), only the minimum information needed for ads, purchases and usage analytics is processed, and personal information is never sold.",
+        ),
+        introduction: koEn(
+            "디스크팩토리(이하 \"회사\")는 모바일 게임 '주사위 용병단'(이하 \"서비스\") 이용자의 개인정보를 보호하고 개인정보 처리에 관한 절차와 기준을 안내하기 위해 다음과 같이 개인정보처리방침을 공개합니다. 서비스는 Google Play, App Store, 토스 앱(앱인토스)에서 무료로 이용할 수 있으며, 이용자가 선택해 시청하는 보상형 광고와 일회성 유료상품인 '프리미엄'을 제공할 수 있습니다.",
+            "DiskFactory (the \"Company\") publishes this Privacy Policy to protect the personal information of users of the mobile game Dice Mercenaries (the \"Service\") and to explain how that information is handled. The Service is free on Google Play, the App Store and the Toss app (Apps in Toss), and may offer rewarded ads that users choose to watch and a one-time paid product, \"Premium\".",
+        ),
+        effectiveDate: "2026-11-26",
+        contactEmail: "contact@diskfactory.app",
+        sections: [
+            {
+                kind: "collection",
+                title: koEn("1. 처리하는 개인정보와 이용 목적", "1. Information We Process and Why"),
+                paragraphs: [
+                    koEn(
+                        "회사는 서비스 이용을 위한 별도 회원가입 계정을 운영하지 않으며 이름, 생년월일, 전화번호, 비밀번호 또는 주민등록번호를 직접 입력받지 않습니다.",
+                        "The Company does not operate sign-up accounts for the Service and does not ask you to enter your name, date of birth, phone number, password or national ID number.",
+                    ),
+                    koEn(
+                        "서비스 제공, 광고, 이용 분석, 오류 진단, 결제 확인 및 고객문의 처리를 위해 사용 기능에 따라 다음 정보 중 일부가 자동으로 생성되거나 외부 서비스를 통해 처리될 수 있습니다.",
+                        "Depending on the features you use, some of the following information may be generated automatically or processed through external services to provide the Service, show ads, analyze usage, diagnose errors, verify purchases and answer inquiries.",
+                    ),
+                ],
+                table: {
+                    caption: koEn("처리하는 개인정보와 이용 목적", "Information processed and purposes"),
+                    headers: [koEn("구분", "Category"), koEn("처리 항목", "Information"), koEn("이용 목적", "Purpose")],
+                    rows: [
+                        [
+                            koEnCell("기기 내 게임 진행", "On-device game progress"),
+                            koEnCell(
+                                "원정 진행 상황, 해금한 용병과 업그레이드, 업적, 프리미엄 적용 상태, 게임 설정",
+                                "Run progress, unlocked mercenaries and upgrades, achievements, Premium status and game settings",
+                            ),
+                            koEnCell("게임 진행 저장 및 복원", "Saving and restoring game progress"),
+                        ],
+                        [
+                            koEnCell("보상형 광고", "Rewarded ads"),
+                            koEnCell(
+                                "IP 주소와 이를 통해 추정한 대략적 위치, 광고 ID(iOS는 이용자가 추적을 허용한 경우에만)·앱 세트 ID 등 기기 또는 앱 식별정보, 광고 조회·상호작용 정보, 광고 SDK의 성능 및 진단정보",
+                                "IP address and the approximate location derived from it, device or app identifiers such as the advertising ID (on iOS only if you allow tracking) and app set ID, ad views and interactions, and ad SDK performance and diagnostic data",
+                            ),
+                            koEnCell(
+                                "보상형 광고 제공, 광고 효과 측정 및 부정 이용 방지",
+                                "Serving rewarded ads, measuring ad performance and preventing fraud",
+                            ),
+                        ],
+                        [
+                            koEnCell("광고 동의 관리", "Ad consent"),
+                            koEnCell(
+                                "광고·개인정보 선택 내용과 선택 일시, 동의 화면 표시 여부 판단에 필요한 지역 정보",
+                                "Your ad and privacy choices and when you made them, and the region information needed to decide whether to show a consent form",
+                            ),
+                            koEnCell(
+                                "관계 법령에 따른 광고 동의의 확인과 관리",
+                                "Recording and managing ad consent as required by law",
+                            ),
+                        ],
+                        [
+                            koEnCell("이용 분석", "Usage analytics"),
+                            koEnCell(
+                                "앱 인스턴스 ID(웹은 분석 쿠키), 앱 실행, 원정 시작·종료, 전투 결과, 게임 내 선택, 구매 화면 조회 등 게임 이용 기록, 기기 모델, 운영체제, 언어, 국가, 앱 버전 (광고 ID는 수집하지 않음)",
+                                "App instance ID (an analytics cookie on the web), gameplay events such as app launches, run starts and ends, battle results, in-game choices and purchase screen views, device model, operating system, language, country and app version (no advertising ID)",
+                            ),
+                            koEnCell(
+                                "이용 통계 작성, 난이도·밸런스 조정 및 서비스 개선",
+                                "Usage statistics, difficulty and balance tuning, and improving the Service",
+                            ),
+                        ],
+                        [
+                            koEnCell("결제", "Purchases"),
+                            koEnCell(
+                                "플랫폼(Google Play, App Store, 토스) 주문번호·거래 ID, 구매 토큰·영수증, 상품 ID, 가격·통화, 구매·복원·취소·환불 상태, RevenueCat이 무작위로 발급한 앱 사용자 ID",
+                                "Platform (Google Play, App Store, Toss) order and transaction IDs, purchase tokens and receipts, product ID, price and currency, purchase, restore, cancellation and refund status, and a random app user ID issued by RevenueCat",
+                            ),
+                            koEnCell(
+                                "프리미엄 결제 확인, 혜택 제공, 구매 복원 및 고객지원",
+                                "Verifying Premium purchases, granting its benefits, restoring purchases and customer support",
+                            ),
+                        ],
+                        [
+                            koEnCell(
+                                "토스 미니앱(웹)",
+                                "Toss mini app (web)",
+                            ),
+                            koEnCell(
+                                "토스가 이 서비스용으로 발급하는 익명 사용자 식별키, 토스를 통한 결제·광고 처리 정보",
+                                "An anonymous user key Toss issues for this Service, and payment and ad processing data handled through Toss",
+                            ),
+                            koEnCell(
+                                "토스 앱에서의 게임 진행 유지, 결제 확인 및 보상형 광고 제공",
+                                "Keeping game progress in the Toss app, verifying purchases and serving rewarded ads",
+                            ),
+                        ],
+                        [
+                            koEnCell("고객문의", "Customer inquiries"),
+                            koEnCell(
+                                "이메일 주소, 문의 내용, 주문번호 및 이용자가 첨부한 자료",
+                                "Email address, inquiry content, order ID and any files you attach",
+                            ),
+                            koEnCell(
+                                "본인 및 거래 확인, 문의 답변, 불만 및 분쟁 처리",
+                                "Verifying identity and transactions, answering inquiries, handling complaints and disputes",
+                            ),
+                        ],
+                    ],
+                },
+                notes: [
+                    koEn(
+                        "게임 진행 정보는 이용자의 기기(웹은 브라우저 저장공간)에만 저장되며 회사 서버로 전송되지 않습니다. 앱 삭제, 앱 데이터 또는 브라우저 저장공간 초기화 시 해당 정보가 삭제될 수 있습니다.",
+                        "Game progress is stored only on your device (browser storage on the web) and is not sent to Company servers. It may be deleted if you uninstall the app or clear its data or browser storage.",
+                    ),
+                    koEn(
+                        "서비스는 기기의 정밀 위치 정보, 연락처, 사진, 마이크 또는 카메라에 접근하지 않습니다.",
+                        "The Service does not access your device's precise location, contacts, photos, microphone or camera.",
+                    ),
+                    koEn(
+                        "카드번호와 계좌번호 등 결제수단 정보는 각 플랫폼(Google Play, App Store, 토스)이 직접 처리하며 회사는 직접 수집하거나 저장하지 않습니다.",
+                        "Payment details such as card and bank account numbers are handled directly by each platform (Google Play, the App Store, Toss); the Company does not collect or store them.",
+                    ),
+                    koEn(
+                        "회사는 개인정보를 판매하지 않으며, 광고·분석 목적으로 이름, 이메일 주소나 전화번호와 같은 직접 식별정보를 사용하지 않습니다.",
+                        "The Company does not sell personal information and does not use directly identifying information such as names, email addresses or phone numbers for advertising or analytics.",
+                    ),
+                ],
+            },
+            {
+                kind: "retention",
+                title: koEn("2. 개인정보의 처리 및 보유기간과 파기", "2. Retention and Deletion"),
+                paragraphs: [
+                    koEn(
+                        "회사는 처리 목적이 달성되거나 보유기간이 끝난 개인정보를 지체 없이 파기합니다. 전자적 정보는 복구하기 어려운 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.",
+                        "The Company deletes personal information without delay once its purpose has been fulfilled or its retention period has ended. Electronic records are deleted so they cannot be recovered, and paper records are shredded or incinerated.",
+                    ),
+                    koEn(
+                        "관계 법령에 따라 일정 기간 보존해야 하는 정보는 해당 기간 동안 다른 정보와 분리하여 보관하고, 정해진 목적 이외에는 이용하지 않습니다.",
+                        "Information that must be kept for a set period by law is stored separately from other information for that period and used for no other purpose.",
+                    ),
+                ],
+                bullets: [
+                    koEn(
+                        "기기 내 게임 진행 정보: 이용자가 앱을 삭제하거나 앱 데이터를 초기화할 때까지(회사는 별도로 보유하지 않음)",
+                        "On-device game progress: until you uninstall the app or clear its data (the Company keeps no copy)",
+                    ),
+                    koEn(
+                        "광고·이용 분석 정보: Google의 서비스 설정과 개인정보처리방침에서 정한 기간(이용 분석 데이터는 최대 14개월)",
+                        "Ad and analytics data: the period set by Google's service settings and privacy policy (analytics data for up to 14 months)",
+                    ),
+                    koEn(
+                        "계약 또는 청약철회, 대금결제 및 재화 등의 공급에 관한 기록: 5년(전자상거래 등에서의 소비자보호에 관한 법률)",
+                        "Records of contracts, withdrawals, payments and supply of goods: 5 years (Korean Act on Consumer Protection in Electronic Commerce)",
+                    ),
+                    koEn(
+                        "소비자 불만 또는 분쟁 처리에 관한 기록: 3년(전자상거래 등에서의 소비자보호에 관한 법률)",
+                        "Records of consumer complaints and dispute resolution: 3 years (same Act)",
+                    ),
+                    koEn("결제와 무관한 일반 문의기록: 답변 완료 후 1년", "General inquiries unrelated to payment: 1 year after the reply"),
+                ],
+            },
+            {
+                kind: "sharing",
+                title: koEn(
+                    "3. 개인정보의 제3자 제공, 처리위탁 및 외부 플랫폼",
+                    "3. Third Parties, Processors and External Platforms",
+                ),
+                paragraphs: [
+                    koEn(
+                        "회사는 이용자의 개인정보를 판매하지 않으며, 이용자의 동의가 있거나 법령에 근거가 있는 경우를 제외하고 처리 목적을 벗어나 제3자에게 제공하지 않습니다.",
+                        "The Company does not sell your personal information and does not provide it to third parties beyond the purposes above, except with your consent or where the law permits.",
+                    ),
+                    koEn(
+                        "회사는 서비스 운영에 필요한 범위에서 아래 외부 사업자의 서비스를 이용합니다. 각 사업자는 회사로부터 업무를 위탁받거나, 이용자와 직접 관계를 맺는 독립된 플랫폼 사업자로서 해당 사업자의 개인정보처리방침에 따라 정보를 처리할 수 있습니다.",
+                        "The Company uses the external services below as needed to run the Service. Each provider processes information either on the Company's behalf or as an independent platform with its own relationship with you, under its own privacy policy.",
+                    ),
+                ],
+                table: {
+                    caption: koEn("외부 사업자와 처리 업무", "External providers and their tasks"),
+                    headers: [koEn("사업자", "Provider"), koEn("처리 업무", "Task"), koEn("정책", "Policy")],
+                    rows: [
+                        [
+                            koEnCell("Google LLC", "Google LLC"),
+                            koEnCell(
+                                "Google AdMob을 통한 보상형 광고 제공·측정 및 부정 이용 방지, User Messaging Platform을 통한 광고 동의 관리",
+                                "Serving and measuring rewarded ads and preventing fraud through Google AdMob; managing ad consent through the User Messaging Platform",
+                            ),
+                            koEnCell(
+                                "AdMob 개인정보 보호",
+                                "AdMob privacy",
+                                "https://support.google.com/admob/answer/6128543",
+                            ),
+                        ],
+                        [
+                            koEnCell("Google LLC", "Google LLC"),
+                            koEnCell(
+                                "Google Analytics for Firebase를 통한 이용 분석",
+                                "Usage analytics through Google Analytics for Firebase",
+                            ),
+                            koEnCell(
+                                "Firebase 개인정보 보호",
+                                "Firebase privacy",
+                                "https://firebase.google.com/support/privacy",
+                            ),
+                        ],
+                        [
+                            koEnCell("Google LLC", "Google LLC"),
+                            koEnCell(
+                                "Google Play 앱 배포, 결제 처리 및 구매 복원",
+                                "Google Play app distribution, payment processing and purchase restoration",
+                            ),
+                            koEnCell(
+                                "Google 개인정보처리방침",
+                                "Google Privacy Policy",
+                                "https://policies.google.com/privacy",
+                            ),
+                        ],
+                        [
+                            koEnCell(
+                                "Apple Inc.",
+                                "Apple Inc.",
+                            ),
+                            koEnCell(
+                                "App Store 앱 배포, 결제 처리 및 구매 복원",
+                                "App Store distribution, payment processing and purchase restoration",
+                            ),
+                            koEnCell(
+                                "Apple 개인정보 처리방침",
+                                "Apple Privacy Policy",
+                                "https://www.apple.com/kr/legal/privacy/",
+                            ),
+                        ],
+                        [
+                            koEnCell(
+                                "주식회사 비바리퍼블리카 (토스)",
+                                "Viva Republica Inc. (Toss)",
+                            ),
+                            koEnCell(
+                                "토스 앱 내 미니앱 제공, 결제 처리 및 보상형 광고",
+                                "Running the mini app in the Toss app, payment processing and rewarded ads",
+                            ),
+                            koEnCell(
+                                "토스 개인정보 처리방침",
+                                "Toss Privacy Policy",
+                                "https://toss.im/privacy-policy",
+                            ),
+                        ],
+                        [
+                            koEnCell(
+                                "RevenueCat, Inc.",
+                                "RevenueCat, Inc.",
+                            ),
+                            koEnCell(
+                                "플랫폼 결제 영수증 검증, 프리미엄 적용 상태 관리 및 구매 복원",
+                                "Verifying platform purchase receipts, managing Premium status and restoring purchases",
+                            ),
+                            koEnCell(
+                                "RevenueCat 개인정보 처리방침",
+                                "RevenueCat Privacy Policy",
+                                "https://www.revenuecat.com/privacy",
+                            ),
+                        ],
+                    ],
+                },
+                notes: [
+                    koEn(
+                        "Google Play, App Store, 토스가 앱 배포, 플랫폼 계정 또는 결제를 위해 이용자로부터 직접 수집하는 정보에는 각 사업자의 약관과 개인정보처리방침이 적용됩니다.",
+                        "Information that Google Play, the App Store or Toss collects directly from you for app distribution, platform accounts or payments is governed by that provider's terms and privacy policy.",
+                    ),
+                    koEn(
+                        "법원, 수사기관 또는 행정기관이 법령에 정해진 절차와 방법에 따라 요청하는 경우 회사는 필요한 범위에서 정보를 제공할 수 있습니다.",
+                        "If a court, investigative agency or government authority requests information through procedures set by law, the Company may provide it to the extent required.",
+                    ),
+                ],
+            },
+            {
+                kind: "sharing",
+                title: koEn("4. 개인정보의 국외 처리", "4. International Transfers"),
+                paragraphs: [
+                    koEn(
+                        "국외 사업자가 처리하는 정보는 서비스 이용계약의 이행에 필요한 처리위탁·보관, 이용자의 동의 또는 그 밖에 개인정보 보호법 제28조의8에서 정한 근거에 따라 국외로 이전될 수 있습니다. 별도 동의가 필요한 경우에는 이전 전에 필요한 내용을 안내하고 동의를 받습니다.",
+                        "Information handled by overseas providers may be transferred abroad for processing and storage needed to provide the Service, with your consent, or on another basis under Article 28-8 of the Korean Personal Information Protection Act. Where separate consent is required, we explain the details and obtain consent before the transfer.",
+                    ),
+                    koEn(
+                        "이용자는 기기의 광고·개인정보 보호 설정을 변경하거나 보상형 광고를 시청하지 않는 방법으로 일부 국외 처리를 제한할 수 있습니다. 다만 결제에 필수적인 처리를 거부하면 프리미엄 구매 기능을 이용하기 어려울 수 있습니다.",
+                        "You can limit some transfers by changing your device's ad and privacy settings or by not watching rewarded ads. If you refuse processing that is essential for payment, you may not be able to purchase Premium.",
+                    ),
+                ],
+                table: {
+                    caption: koEn("개인정보 국외 처리 현황", "International transfers"),
+                    headers: [
+                        koEn("이전받는 자·연락처", "Recipient and contact"),
+                        koEn("이전 항목·목적", "Information and purpose"),
+                        koEn("시기·방법", "When and how"),
+                        koEn("국가·보유기간", "Country and retention"),
+                    ],
+                    rows: [
+                        [
+                            koEnCell(
+                                "Google LLC\nGoogle 개인정보 보호 문의",
+                                "Google LLC\nGoogle privacy contact",
+                                "https://support.google.com/policies/answer/9581826",
+                            ),
+                            koEnCell(
+                                "IP 주소, 대략적 위치, 광고·앱·기기 식별정보, 게임 이용 기록, 결제 확인 정보 / 광고 제공·측정, 이용 분석, 결제 처리 및 부정 이용 방지",
+                                "IP address, approximate location, ad, app and device identifiers, gameplay events and purchase verification data / ads and measurement, analytics, payment processing and fraud prevention",
+                            ),
+                            koEnCell(
+                                "앱 이용, 광고 요청 또는 결제 시 암호화된 네트워크를 통해 전송",
+                                "Sent over encrypted networks when you use the app, request an ad or make a purchase",
+                            ),
+                            koEnCell(
+                                "미국 및 Google이 공개한 서비스 처리시설 소재 국가 / Google의 서비스 설정, 개인정보처리방침 또는 관계 법령에 따른 기간",
+                                "United States and other countries where Google operates facilities / the period set by Google's service settings, privacy policy or applicable law",
+                            ),
+                        ],
+                        [
+                            koEnCell(
+                                "RevenueCat, Inc.\nprivacy@revenuecat.com",
+                                "RevenueCat, Inc.\nprivacy@revenuecat.com",
+                            ),
+                            koEnCell(
+                                "RevenueCat 앱 사용자 ID, 구매 영수증·거래 정보, 기기 OS·앱 버전 / 결제 확인 및 구매 복원",
+                                "RevenueCat app user ID, purchase receipts and transaction data, device OS and app version / purchase verification and restoration",
+                            ),
+                            koEnCell(
+                                "앱 실행·구매·구매 복원 시 암호화된 네트워크를 통해 전송",
+                                "Sent over encrypted networks when the app starts, on purchase and on restore",
+                            ),
+                            koEnCell(
+                                "미국 / 서비스 종료 또는 삭제 요청 시까지(법정 보존기간이 있는 기록은 그 기간)",
+                                "United States / until the Service ends or deletion is requested (records with a legal retention period are kept for that period)",
+                            ),
+                        ],
+                        [
+                            koEnCell(
+                                "Apple Inc.\nApple 개인정보 보호 문의",
+                                "Apple Inc.\nApple privacy contact",
+                                "https://www.apple.com/kr/legal/privacy/contact/",
+                            ),
+                            koEnCell(
+                                "App Store 결제·거래 정보 / 결제 처리 및 구매 복원",
+                                "App Store payment and transaction data / payment processing and purchase restoration",
+                            ),
+                            koEnCell(
+                                "App Store 결제 시 Apple이 처리",
+                                "Processed by Apple when you pay on the App Store",
+                            ),
+                            koEnCell(
+                                "미국 등 Apple 처리시설 소재 국가 / Apple 개인정보 처리방침에 따른 기간",
+                                "United States and other countries where Apple operates facilities / the period set by Apple's privacy policy",
+                            ),
+                        ],
+                    ],
+                },
+            },
+            {
+                kind: "deletion",
+                title: koEn(
+                    "5. 이용자와 법정대리인의 권리 및 행사방법",
+                    "5. Your Rights and How to Exercise Them",
+                ),
+                paragraphs: [
+                    koEn(
+                        "이용자 또는 법정대리인은 개인정보의 열람, 정정, 삭제, 처리정지 및 동의 철회를 요청할 수 있습니다. 요청은 contact@diskfactory.app으로 접수할 수 있으며, 회사는 관계 법령에 따라 지체 없이 처리합니다.",
+                        "You or your legal guardian may request access to, correction or deletion of, or restriction of processing of your personal information, or withdraw consent, by emailing contact@diskfactory.app. The Company handles requests without delay as required by law.",
+                    ),
+                    koEn(
+                        "회사가 별도 회원계정을 운영하지 않으므로 요청 대상을 확인하기 위해 주문번호 또는 문의 이력 등 최소한의 확인정보를 요청할 수 있습니다. Google이 직접 관리하는 정보는 Google 계정 설정이나 고객지원을 통해 처리해야 할 수 있습니다.",
+                        "Because there are no accounts, we may ask for minimal details such as an order ID or earlier correspondence to identify the request. Information managed directly by Google may need to be handled through your Google account settings or Google support.",
+                    ),
+                    koEn(
+                        "이용자는 기기에서 앱을 삭제하거나 앱 데이터를 초기화하여 기기에 저장된 게임 진행 정보를 삭제할 수 있습니다. 앱 삭제 시 앱을 통한 추가 정보 전송은 중단되지만, 관계 법령에 따른 거래기록이나 이미 외부 사업자가 처리한 정보가 자동으로 모두 삭제되는 것은 아닙니다. 프리미엄은 앱을 다시 설치한 뒤 구매한 플랫폼의 같은 계정으로 구매를 복원할 수 있습니다.",
+                        "You can delete on-device game progress by uninstalling the app or clearing its data. Uninstalling stops further transmission from the app, but transaction records kept by law and information already processed by external providers are not automatically deleted. Premium can be restored after reinstalling by using the same account on the platform where you bought it.",
+                    ),
+                ],
+            },
+            {
+                kind: "collection",
+                title: koEn("6. 자동 수집 정보와 이용자의 선택", "6. Automatically Collected Information and Your Choices"),
+                paragraphs: [
+                    koEn(
+                        "회사는 자체적인 쿠키로 게임 이용자를 추적하지 않습니다. 다만 Google AdMob과 Firebase(웹에서는 Google Analytics 쿠키 포함)는 광고, 이용 분석 및 부정 이용 방지를 위해 광고 식별자, 앱·기기 정보, 이용자 상호작용 및 진단정보를 자동으로 처리할 수 있습니다.",
+                        "The Company does not use its own cookies to track players. However, Google AdMob and Firebase (including Google Analytics cookies on the web) may automatically process advertising identifiers, app and device information, interactions and diagnostic data for ads, analytics and fraud prevention.",
+                    ),
+                    koEn(
+                        "광고는 이용자가 보상을 받기 위해 직접 선택한 경우에만 재생되며, 프리미엄 구매 후에는 표시되지 않습니다. Android에서는 개인정보 보호·광고 메뉴에서 광고 ID를 재설정 또는 삭제할 수 있고, iOS에서는 앱 추적 허용 여부를 묻는 화면이나 설정 > 개인정보 보호 > 추적에서 선택할 수 있습니다.",
+                        "Ads play only when you choose to watch one for a reward and are not shown after you buy Premium. On Android you can reset or delete your advertising ID in the privacy or ads menu; on iOS you choose in the tracking prompt or in Settings > Privacy > Tracking.",
+                    ),
+                    koEn(
+                        "지역과 법령에 따라 광고 동의 화면이 제공되는 경우 이용자는 해당 화면 또는 게임 설정에서 선택을 변경할 수 있습니다. 맞춤형 광고를 제한하더라도 일반 광고는 표시될 수 있습니다.",
+                        "Where a consent form is shown because of your region or applicable law, you can change your choice in that form or in the game settings. Non-personalized ads may still be shown if you limit personalized ads.",
+                    ),
+                ],
+            },
+            {
+                kind: "children",
+                title: koEn("7. 아동의 개인정보", "7. Children"),
+                paragraphs: [
+                    koEn(
+                        "서비스는 만 14세 미만 아동을 주된 대상으로 설계하거나 마케팅하지 않으며, 회사는 이용자의 생년월일이나 연령을 직접 수집하지 않습니다.",
+                        "The Service is not designed for or marketed to children under 14 (under 13 outside Korea), and the Company does not collect users' dates of birth or ages.",
+                    ),
+                    koEn(
+                        "만 14세 미만 아동이 고객문의 등 별도 동의가 필요한 방식으로 개인정보를 제공하는 경우에는 법정대리인의 동의가 필요합니다. 회사가 필요한 동의 없이 아동의 개인정보가 수집된 사실을 확인하면 해당 정보를 삭제하거나 필요한 보호조치를 합니다.",
+                        "If a child provides personal information in a way that requires separate consent, such as a support inquiry, a parent or guardian's consent is needed. If we learn that a child's information was collected without the required consent, we will delete it or take other necessary steps.",
+                    ),
+                ],
+            },
+            {
+                kind: "security",
+                title: koEn("8. 개인정보의 안전성 확보조치", "8. Security"),
+                paragraphs: [
+                    koEn(
+                        "회사는 개인정보를 안전하게 처리하기 위해 처리 인원의 최소화와 접근권한 관리, 암호화 통신, 보안 업데이트, 처리기록 보호 및 외부 서비스 제공업체 관리 등 필요한 기술적·관리적 보호조치를 적용합니다.",
+                        "The Company applies technical and administrative safeguards such as limiting and controlling access, encrypted communication, security updates, protecting processing records and managing external service providers.",
+                    ),
+                ],
+            },
+            {
+                kind: "changes",
+                title: koEn("9. 개인정보처리방침의 변경", "9. Changes to This Policy"),
+                paragraphs: [
+                    koEn(
+                        "회사가 본 방침을 변경하는 경우 적용일, 변경 내용 및 변경 사유를 원칙적으로 시행 7일 전부터 이 페이지 또는 서비스 내 공지를 통해 안내합니다.",
+                        "If this Policy changes, the Company will announce the effective date, the changes and the reasons on this page or in the Service, in principle at least 7 days in advance.",
+                    ),
+                    koEn(
+                        "개인정보의 수집·이용 목적, 제3자 제공대상 등 이용자의 권리에 중대한 영향을 미치는 변경은 원칙적으로 시행 30일 전에 안내하며, 관계 법령상 별도의 동의가 필요한 경우 적법한 방법으로 동의를 받습니다.",
+                        "Changes that significantly affect your rights, such as new purposes or new recipients, will in principle be announced 30 days in advance, and consent will be obtained where the law requires it.",
+                    ),
+                ],
+            },
+            {
+                kind: "contact",
+                title: koEn("10. 개인정보 보호책임자 및 권익침해 구제", "10. Privacy Officer and Remedies"),
+                paragraphs: [
+                    koEn("개인정보 보호책임자: 여재훈", "Privacy officer: Jaehoon Yeo"),
+                    koEn(
+                        "회사: 디스크팩토리 / 주소: 서울특별시 마포구 월드컵로 196, B105-E176호",
+                        "Company: DiskFactory / Address: B105-E176, 196 World Cup-ro, Mapo-gu, Seoul, Republic of Korea",
+                    ),
+                    koEn(
+                        "개인정보 문의 및 권리 행사: contact@diskfactory.app",
+                        "Privacy inquiries and requests: contact@diskfactory.app",
+                    ),
+                    koEn(
+                        "개인정보 침해에 대한 상담이나 구제가 필요한 경우 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr) 또는 개인정보분쟁조정위원회(1833-6972, kopico.go.kr)를 이용할 수 있습니다.",
+                        "For counseling or remedies regarding privacy violations, users in Korea may contact the Personal Information Infringement Report Center (118, privacy.kisa.or.kr) or the Personal Information Dispute Mediation Committee (1833-6972, kopico.go.kr).",
+                    ),
+                ],
+            },
+        ],
+    },
     {
         slug: "alrokchagok-macaron",
         appName: koOnly("알록차곡 마카롱 : 컬러 소트"),
+        projectId: "alrokchagok-macaron",
         supportedLocales: ["ko"],
         summary: koOnly("별도 회원가입 계정 없이 서비스 제공에 필요한 최소한의 정보만 처리하며, 개인정보를 판매하지 않습니다."),
         introduction: koOnly("디스크팩토리(이하 \"회사\")는 모바일 게임 '알록차곡 마카롱 : 컬러 소트'(이하 \"서비스\") 이용자의 개인정보를 보호하고 개인정보 처리에 관한 절차와 기준을 안내하기 위해 다음과 같이 개인정보처리방침을 공개합니다."),

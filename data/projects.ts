@@ -2,44 +2,57 @@ import type { Project } from "@/types/project";
 
 export const projects: Project[] = [
     {
-        id: "floor-crusher",
+        id: "dice-mercenaries",
         title: {
-            ko: "바닥부수기",
-            en: "Floor Crusher",
-            "pt-BR": "Floor Crusher"
+            ko: "주사위 용병단",
+            en: "Dice Mercenaries",
+            "pt-BR": "Dice Mercenaries"
         },
         description: {
-            ko: "내 순발력은 얼마나 좋을까? 빠르게 동일한 색의 버튼을 눌러 바닥을 부수세요!",
-            en: "How sharp are your reflexes? Tap the button that matches the floor color and smash through it.",
-            "pt-BR": "Quão rápidos são seus reflexos? Toque no botão da mesma cor do chão para destruí-lo."
+            ko: "주사위를 던지고 족보를 완성하라! 용병 넷을 키워 던전을 돌파하는 주사위 로그라이트.",
+            en: "Roll the dice and complete your hand! A dice roguelite where you raise four mercenaries and break through the dungeon.",
+            "pt-BR": "Roll the dice and complete your hand! A dice roguelite where you raise four mercenaries and break through the dungeon."
         },
         fullDescription: {
-            ko: "4가지 색의 바닥이 무한히 등장합니다. 빠르게 서있는 바닥 색과 동일한 버튼을 눌러 바닥을 부수세요!\n누구보다 빠르게 부숴 고득점을 노려보세요\n\n빠르게 연속으로 바닥을 부수면 더 많은 분노게이지를 얻습니다. 분노로 더 빠르게 바닥을 부수세요!",
-            en: "An endless stream of floors in four colors appears. Tap the button that matches the color of the floor you are standing on to break through it.\nAim for a high score by crushing floors faster than anyone else.\n\nSmashing floors in quick succession fills your rage gauge faster. Use that rage to break through even more quickly.",
-            "pt-BR": "Uma sequência infinita de pisos em quatro cores aparece sem parar. Toque rapidamente no botão da mesma cor do piso em que você está para quebrá-lo.\nDestrua os pisos mais rápido que todo mundo e tente alcançar a maior pontuação.\n\nQuebrar pisos em sequência enche a barra de fúria mais depressa. Use essa fúria para destruir tudo ainda mais rápido."
+            ko: "용병마다 자기 주사위를 하나씩 들고 싸우는 주사위 로그라이트입니다.\n매 턴 주사위 넷을 굴리고, 마음에 안 드는 눈은 다시 굴리고, 족보를 맞춰 파티 전체의 위력을 끌어올리세요.\n\n대장간에서 주사위 면을 강화하고, 전직과 특성으로 용병을 키우고, 보스마다 다른 전투 규칙을 공략하세요. 판마다 다른 던전, 다른 보상, 다른 빌드. 한 판 한 판이 새로운 원정입니다.",
+            en: "A dice roguelite where every mercenary fights with a die of their own.\nRoll four dice each turn, reroll the faces you don't like, and complete hands to power up the whole party.\n\nForge stronger die faces, grow your mercenaries through job changes and perks, and figure out each boss's unique battle rules. A different dungeon, different rewards and a different build every run.",
+            "pt-BR": "A dice roguelite where every mercenary fights with a die of their own.\nRoll four dice each turn, reroll the faces you don't like, and complete hands to power up the whole party.\n\nForge stronger die faces, grow your mercenaries through job changes and perks, and figure out each boss's unique battle rules. A different dungeon, different rewards and a different build every run."
         },
-        thumbnail: "",
-        icon: "/images/pj1/proj1.webp",
+        thumbnail: "/images/dicemercenaries/Thumbnail.png",
+        icon: "/images/dicemercenaries/AppIcon.png",
         tags: [
-            "Casual"
+            "Roguelite",
+            "Strategy"
         ],
-        links: {
-            playstore: "https://play.google.com/store/apps/details?id=com.diskactory.smashdowndown&hl=ko"
-        },
-        privacySlug: "smash-downdown",
+        privacySlug: "dice-mercenaries",
+        termsSlug: "dice-mercenaries",
         screenshots: [
-            "/images/pj1/img1.jpg"
+            "/images/dicemercenaries/01.png",
+            "/images/dicemercenaries/02.png",
+            "/images/dicemercenaries/03.png",
+            "/images/dicemercenaries/04.png",
+            "/images/dicemercenaries/05.png"
         ],
         features: [
             {
-                ko: "쉽고 직관적인 플레이",
-                en: "Easy and intuitive gameplay",
-                "pt-BR": "Jogabilidade simples e intuitiva"
+                ko: "용병 넷, 주사위 넷. 남길 눈은 고정하고 나머지만 다시 굴리기",
+                en: "Four mercenaries, four dice. Hold the faces you want and reroll the rest",
+                "pt-BR": "Four mercenaries, four dice. Hold the faces you want and reroll the rest"
             },
             {
-                ko: "보고 빠르게 반응하는 순발력 기르기",
-                en: "Train your reflexes by seeing and reacting fast",
-                "pt-BR": "Treine seus reflexos observando e reagindo rápido"
+                ko: "원페어부터 포카드까지, 족보로 파티 전체의 위력을 끌어올리는 한 방",
+                en: "From one pair to four of a kind, hands that power up the whole party",
+                "pt-BR": "From one pair to four of a kind, hands that power up the whole party"
+            },
+            {
+                ko: "대장간 강화, 1차·2차 전직, 특성 카드와 유물로 쌓는 나만의 빌드",
+                en: "Build your own way with forging, two tiers of job changes, perk cards and relics",
+                "pt-BR": "Build your own way with forging, two tiers of job changes, perk cards and relics"
+            },
+            {
+                ko: "보스마다 다른 전투 규칙, 매번 달라지는 던전 원정",
+                en: "Every boss bends the rules, and every run takes a new path through the dungeon",
+                "pt-BR": "Every boss bends the rules, and every run takes a new path through the dungeon"
             }
         ]
     },
@@ -212,6 +225,106 @@ export const projects: Project[] = [
                 ko: "끝없이 이어지는 가벼운 캐주얼 도전",
                 en: "A light casual challenge that keeps going",
                 "pt-BR": "Um desafio casual leve que continua sem parar"
+            }
+        ]
+    },
+    {
+        id: "alrokchagok-macaron",
+        title: {
+            ko: "알록차곡 마카롱 : 컬러 소트",
+            en: "Alrokchagok Macaron: Color Sort",
+            "pt-BR": "Alrokchagok Macaron: Color Sort"
+        },
+        description: {
+            ko: "같은 색 마카롱을 모아 포장하고, 손님 주문에 딱 맞게! 귀여운 컬러 소트 퍼즐.",
+            en: "Sort macarons by color, pack them up and match every order! A cute color sort puzzle.",
+            "pt-BR": "Sort macarons by color, pack them up and match every order! A cute color sort puzzle."
+        },
+        fullDescription: {
+            ko: "마카롱을 같은 색끼리 모아서 포장해주세요.\n손님들이 다양한 마카롱을 원하고 있습니다.\n\n빠르게 마카롱을 정리해 포장하고 손님에게 제공해주세요!",
+            en: "Gather macarons of the same color and pack them up.\nYour customers want all kinds of macarons.\n\nSort and pack them quickly and serve your customers!",
+            "pt-BR": "Gather macarons of the same color and pack them up.\nYour customers want all kinds of macarons.\n\nSort and pack them quickly and serve your customers!"
+        },
+        thumbnail: "/images/macaron/Thumbnail.png",
+        icon: "/images/macaron/AppIcon.png",
+        tags: [
+            "Casual",
+            "Puzzle"
+        ],
+        links: {
+            playstore: "https://play.google.com/store/apps/details?id=com.diskfactory.colorsort"
+        },
+        privacySlug: "alrokchagok-macaron",
+        termsSlug: "alrokchagok-macaron",
+        screenshots: [
+            "/images/macaron/01.png",
+            "/images/macaron/02.png",
+            "/images/macaron/03.png",
+            "/images/macaron/04.png",
+            "/images/macaron/05.png"
+        ],
+        features: [
+            {
+                ko: "같은 색 마카롱을 한 통에 모으는 컬러 소트 퍼즐",
+                en: "A color sort puzzle: gather macarons of the same color in one tube",
+                "pt-BR": "A color sort puzzle: gather macarons of the same color in one tube"
+            },
+            {
+                ko: "손님 주문에 딱 맞게 마카롱과 음료를 준비하기",
+                en: "Prepare macarons and drinks to match each customer's order",
+                "pt-BR": "Prepare macarons and drinks to match each customer's order"
+            },
+            {
+                ko: "귀여운 동물 손님들과 크레용으로 그린 듯한 그림체",
+                en: "Cute animal customers and a hand-drawn crayon look",
+                "pt-BR": "Cute animal customers and a hand-drawn crayon look"
+            },
+            {
+                ko: "짧은 시간에 가볍게 즐기는 캐주얼 퍼즐",
+                en: "A light casual puzzle for short breaks",
+                "pt-BR": "A light casual puzzle for short breaks"
+            }
+        ]
+    },
+    {
+        id: "floor-crusher",
+        title: {
+            ko: "바닥부수기",
+            en: "Floor Crusher",
+            "pt-BR": "Floor Crusher"
+        },
+        description: {
+            ko: "내 순발력은 얼마나 좋을까? 빠르게 동일한 색의 버튼을 눌러 바닥을 부수세요!",
+            en: "How sharp are your reflexes? Tap the button that matches the floor color and smash through it.",
+            "pt-BR": "Quão rápidos são seus reflexos? Toque no botão da mesma cor do chão para destruí-lo."
+        },
+        fullDescription: {
+            ko: "4가지 색의 바닥이 무한히 등장합니다. 빠르게 서있는 바닥 색과 동일한 버튼을 눌러 바닥을 부수세요!\n누구보다 빠르게 부숴 고득점을 노려보세요\n\n빠르게 연속으로 바닥을 부수면 더 많은 분노게이지를 얻습니다. 분노로 더 빠르게 바닥을 부수세요!",
+            en: "An endless stream of floors in four colors appears. Tap the button that matches the color of the floor you are standing on to break through it.\nAim for a high score by crushing floors faster than anyone else.\n\nSmashing floors in quick succession fills your rage gauge faster. Use that rage to break through even more quickly.",
+            "pt-BR": "Uma sequência infinita de pisos em quatro cores aparece sem parar. Toque rapidamente no botão da mesma cor do piso em que você está para quebrá-lo.\nDestrua os pisos mais rápido que todo mundo e tente alcançar a maior pontuação.\n\nQuebrar pisos em sequência enche a barra de fúria mais depressa. Use essa fúria para destruir tudo ainda mais rápido."
+        },
+        thumbnail: "",
+        icon: "/images/pj1/proj1.webp",
+        tags: [
+            "Casual"
+        ],
+        links: {
+            playstore: "https://play.google.com/store/apps/details?id=com.diskactory.smashdowndown&hl=ko"
+        },
+        privacySlug: "smash-downdown",
+        screenshots: [
+            "/images/pj1/img1.jpg"
+        ],
+        features: [
+            {
+                ko: "쉽고 직관적인 플레이",
+                en: "Easy and intuitive gameplay",
+                "pt-BR": "Jogabilidade simples e intuitiva"
+            },
+            {
+                ko: "보고 빠르게 반응하는 순발력 기르기",
+                en: "Train your reflexes by seeing and reacting fast",
+                "pt-BR": "Treine seus reflexos observando e reagindo rápido"
             }
         ]
     }

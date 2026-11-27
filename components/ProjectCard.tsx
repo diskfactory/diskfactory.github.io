@@ -21,7 +21,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       <article className="game-card group cursor-pointer h-full overflow-hidden flex flex-col">
         {project.thumbnail && (
-          <div className="w-full h-52 bg-[#e8e5ff] overflow-hidden relative border-b-2 border-[#252442]">
+          <div className="w-full aspect-[1024/500] bg-[#e8e5ff] overflow-hidden relative border-b-2 border-[#252442]">
             <img
               src={project.thumbnail}
               alt=""

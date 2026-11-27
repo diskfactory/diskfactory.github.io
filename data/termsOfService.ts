@@ -7,10 +7,307 @@ const koOnly = (text: string): LocalizedText => ({
     "pt-BR": text,
 });
 
+// Korean + English documents; pt-BR visitors are shown the English text.
+const koEn = (ko: string, en: string): LocalizedText => ({
+    ko,
+    en,
+    "pt-BR": en,
+});
+
 export const termsOfService: TermsOfService[] = [
+    {
+        slug: "dice-mercenaries",
+        appName: koEn("주사위 용병단", "Dice Mercenaries"),
+        projectId: "dice-mercenaries",
+        privacySlug: "dice-mercenaries",
+        supportedLocales: ["ko", "en"],
+        summary: koEn(
+            "디스크팩토리가 제공하는 '주사위 용병단'의 서비스 이용조건과 회사 및 이용자의 권리·의무를 정합니다.",
+            "These Terms set out the conditions for using Dice Mercenaries, provided by DiskFactory, and the rights and obligations of the Company and its users.",
+        ),
+        introduction: koEn(
+            "본 약관은 디스크팩토리(이하 \"회사\")가 제공하는 모바일 게임 '주사위 용병단'과 이에 부수되는 웹페이지, 광고, 결제, 고객지원 및 기타 관련 서비스(이하 통칭하여 \"서비스\")의 이용조건을 정합니다.",
+            "These Terms govern your use of the mobile game Dice Mercenaries and related web pages, ads, payments, customer support and other services (collectively, the \"Service\") provided by DiskFactory (the \"Company\").",
+        ),
+        effectiveDate: "2026-11-25",
+        contactEmail: "contact@diskfactory.app",
+        sections: [
+            {
+                kind: "purpose",
+                title: koEn("1. 목적 및 적용 범위", "1. Purpose and Scope"),
+                paragraphs: [
+                    koEn(
+                        "본 약관은 회사와 서비스를 이용하는 개인 이용자 사이의 권리, 의무, 책임사항 및 서비스 이용에 필요한 기본 사항을 규정합니다.",
+                        "These Terms set out the rights, obligations and responsibilities between the Company and individual users, and the basic matters needed to use the Service.",
+                    ),
+                    koEn(
+                        "본 약관은 서비스에 표시되거나 연결된 때부터 적용됩니다. 이용자가 서비스를 설치하거나 이용하면 본 약관에 동의한 것으로 봅니다. 본 약관에 동의하지 않는 경우 서비스를 이용하지 않아야 합니다.",
+                        "These Terms apply from the time they are displayed in or linked from the Service. By installing or using the Service you agree to these Terms. If you do not agree, do not use the Service.",
+                    ),
+                    koEn(
+                        "서비스는 Google Play, App Store, 토스 앱(앱인토스) 등 회사가 지원하는 플랫폼을 통해 제공되며, 플랫폼별 제공 기능과 이용조건에는 차이가 있을 수 있습니다.",
+                        "The Service is provided through platforms the Company supports, such as Google Play, the App Store and the Toss app (Apps in Toss), and available features and conditions may differ by platform.",
+                    ),
+                ],
+            },
+            {
+                kind: "eligibility",
+                title: koEn("2. 이용 자격 및 미성년자", "2. Eligibility and Minors"),
+                paragraphs: [
+                    koEn(
+                        "이용자는 거주 국가의 법령에 따라 본 약관에 동의하고 서비스를 이용할 수 있는 능력이 있어야 합니다. 미성년자 또는 행위능력이 제한된 이용자는 법정대리인의 동의를 받아 서비스를 이용해야 합니다.",
+                        "You must have the legal capacity under the laws of your country to agree to these Terms and use the Service. Minors and users with limited legal capacity must use the Service with the consent of a legal guardian.",
+                    ),
+                    koEn(
+                        "서비스는 만 14세 미만 아동을 주된 대상으로 하지 않습니다. 미성년자가 유료상품을 구매하려는 경우에는 법정대리인의 동의가 필요하며, 필요한 동의 없이 이루어진 결제는 관계 법령에 따라 취소할 수 있습니다.",
+                        "The Service is not primarily intended for children under 14. Minors need a legal guardian's consent to buy paid products, and purchases made without the required consent may be cancelled as provided by law.",
+                    ),
+                ],
+            },
+            {
+                kind: "service",
+                title: koEn("3. 서비스 제공, 변경 및 종료", "3. Providing, Changing and Ending the Service"),
+                paragraphs: [
+                    koEn(
+                        "회사는 게임 플레이, 게임 진행 정보의 기기 내 저장, 보상형 광고, 유료상품, 고객지원 및 이에 부수되는 기능을 제공합니다. 실제 제공 기능은 앱 버전에 따라 달라질 수 있습니다.",
+                        "The Company provides gameplay, on-device saving of game progress, rewarded ads, paid products, customer support and related features. Actual features may vary by app version.",
+                    ),
+                    koEn(
+                        "게임 안에서 얻는 골드, 전리품, 유물, 업그레이드 등 게임 내 요소는 서비스 안에서만 사용할 수 있으며 현금이나 다른 재화로 환전·양도할 수 없습니다.",
+                        "In-game items such as gold, loot, relics and upgrades can be used only within the Service and cannot be exchanged for cash or other goods or transferred.",
+                    ),
+                    koEn(
+                        "회사는 운영상 또는 기술상 필요에 따라 업데이트, 점검, 오류 수정, 밸런스 조정, 콘텐츠 추가 또는 삭제 등 서비스의 전부 또는 일부를 변경할 수 있습니다.",
+                        "The Company may change all or part of the Service for operational or technical reasons, including updates, maintenance, bug fixes, balance changes and adding or removing content.",
+                    ),
+                    koEn(
+                        "회사는 설비 점검, 통신 장애, 보안 사고, 플랫폼 정책 변경, 천재지변, 법령 준수 또는 기타 불가피한 사유가 있는 경우 서비스 제공을 일시 중단할 수 있습니다. 가능한 경우 서비스 또는 회사 웹페이지를 통해 사전 또는 사후에 안내합니다.",
+                        "The Company may temporarily suspend the Service for maintenance, network failures, security incidents, platform policy changes, natural disasters, legal compliance or other unavoidable reasons, and will give notice in the Service or on its website before or after when possible.",
+                    ),
+                    koEn(
+                        "회사는 사업상 또는 기술상 중대한 사유로 서비스를 종료할 수 있습니다. 이 경우 관계 법령이 정한 기간과 방법 또는 합리적인 기간 전에 서비스 내 공지, 회사 웹페이지 게시 등 적절한 방법으로 안내합니다.",
+                        "The Company may end the Service for significant business or technical reasons. If so, it will give notice in the Service, on its website or by other appropriate means, within the period and manner required by law or a reasonable period in advance.",
+                    ),
+                ],
+            },
+            {
+                kind: "accounts",
+                title: koEn("4. 계정 및 게임 진행 데이터", "4. Accounts and Game Data"),
+                paragraphs: [
+                    koEn(
+                        "회사는 서비스 이용을 위한 별도 회원계정을 운영하지 않습니다. 결제와 구매 복원에는 이용자가 서비스를 내려받은 플랫폼의 계정(Google, Apple 또는 토스 계정)이 이용되며, 해당 계정에는 각 플랫폼의 약관과 정책이 적용됩니다.",
+                        "The Company does not operate user accounts for the Service. Purchases and purchase restoration use the account of the platform you got the Service from (your Google, Apple or Toss account), which is subject to that platform's terms and policies.",
+                    ),
+                    koEn(
+                        "원정 진행, 해금한 용병과 업그레이드, 업적, 설정 등 게임 진행 정보는 이용자의 기기에 저장됩니다. 앱 삭제, 앱 데이터 초기화, 기기 변경, 운영체제 재설치 또는 저장공간 손상 시 진행 정보가 삭제되거나 복구되지 않을 수 있으며, 웹(토스 앱 포함)에서는 브라우저 저장공간 정리로도 삭제될 수 있습니다. 다만 프리미엄 구매 내역은 구매한 플랫폼의 같은 계정으로 복원할 수 있습니다.",
+                        "Game progress such as runs, unlocked mercenaries and upgrades, achievements and settings is stored on your device. It may be lost and cannot be recovered if you uninstall the app, clear its data, change devices, reinstall the operating system or if storage is damaged, and on the web (including the Toss app) also if browser storage is cleared. Premium purchases, however, can be restored with the same account on the platform where you bought them.",
+                    ),
+                    koEn(
+                        "회사가 향후 계정 연동이나 클라우드 저장 기능을 추가하는 경우에는 적용 전에 필요한 이용조건과 개인정보 처리 내용을 별도로 안내합니다.",
+                        "If the Company adds account linking or cloud saves in the future, it will explain the related conditions and data processing before they apply.",
+                    ),
+                ],
+            },
+            {
+                kind: "ads",
+                title: koEn("5. 광고", "5. Ads"),
+                paragraphs: [
+                    koEn(
+                        "서비스는 이용자가 직접 선택한 경우에만 재생되는 보상형 광고를 제공할 수 있습니다. 보상형 광고를 끝까지 시청하면 원정 보상 증가 등 화면에 표시된 보상이 지급되며, 시청하지 않아도 게임 진행에는 제한이 없습니다. 프리미엄을 구매한 이용자에게는 광고가 표시되지 않습니다.",
+                        "The Service may offer rewarded ads that play only when you choose to watch them. Watching a rewarded ad to the end grants the reward shown on screen, such as a larger run reward, and choosing not to watch does not block your progress. Users who have bought Premium are not shown ads.",
+                    ),
+                    koEn(
+                        "광고 재생이 중간에 중단되거나 광고 사업자의 사정으로 광고가 제공되지 않는 경우 보상이 지급되지 않을 수 있습니다. 광고의 유형, 빈도 및 제공 사업자는 앱 버전에 따라 달라질 수 있습니다.",
+                        "If an ad is interrupted or no ad is available from the ad provider, the reward may not be granted. Ad formats, frequency and providers may vary by app version.",
+                    ),
+                    koEn(
+                        "광고 제공 과정에서 광고 식별자, 앱·기기 정보, 대략적인 위치, 광고 노출·상호작용 정보 및 진단정보가 광고 사업자에 의해 처리될 수 있습니다. 자세한 내용과 이용자의 선택 방법은 개인정보처리방침에서 확인할 수 있습니다.",
+                        "While serving ads, the ad provider may process advertising identifiers, app and device information, approximate location, ad impressions and interactions, and diagnostic data. See the Privacy Policy for details and your choices.",
+                    ),
+                ],
+            },
+            {
+                kind: "payments",
+                title: koEn("6. 유료상품, 결제 및 환불", "6. Paid Products, Payment and Refunds"),
+                paragraphs: [
+                    koEn(
+                        "회사는 각 플랫폼의 결제수단을 통해 일회성 유료상품인 '프리미엄'을 제공할 수 있습니다. 프리미엄의 가격, 통화, 제공 내용(예: 추가 용병과 직업, 원정·도전과제 보상 2배, 광고 제거) 및 이용조건은 구매 전에 서비스 또는 결제 화면에 표시합니다.",
+                        "The Company may offer a one-time paid product, \"Premium\", through each platform's payment system. Its price, currency, contents (for example, additional mercenaries and jobs, doubled run and achievement rewards, and no ads) and conditions are shown in the Service or on the payment screen before purchase.",
+                    ),
+                    koEn(
+                        "프리미엄은 구매한 플랫폼 계정에 귀속되며, 앱을 다시 설치하거나 기기를 변경한 경우 같은 플랫폼의 같은 계정으로 구매를 복원할 수 있습니다. 다른 플랫폼으로는 이전되지 않습니다. 프리미엄은 회사가 서비스를 제공하는 기간 동안 이용할 수 있습니다.",
+                        "Premium is tied to the platform account used for the purchase and can be restored with the same account on the same platform after reinstalling the app or changing devices. It does not carry over to other platforms. Premium is available for as long as the Company provides the Service.",
+                    ),
+                    koEn(
+                        "결제, 청약철회, 환불 및 구매 복원은 구매한 플랫폼(Google Play, App Store, 토스)의 결제수단과 정책 및 관계 법령에 따라 처리됩니다. 프리미엄처럼 구매 즉시 제공이 시작되는 디지털 콘텐츠는 관계 법령에 따라 청약철회가 제한될 수 있으며, 회사는 구매 전에 이를 안내합니다. 카드번호나 계좌번호 등 결제수단 정보는 각 플랫폼이 직접 처리하며 회사는 직접 수집하거나 저장하지 않습니다. 결제 확인과 구매 복원을 위해 회사는 결제 관리 서비스(RevenueCat)를 이용합니다.",
+                        "Payment, withdrawal, refunds and purchase restoration are handled under the payment methods and policies of the platform where you bought it (Google Play, the App Store or Toss) and applicable law. For digital content that is delivered immediately on purchase, such as Premium, the right of withdrawal may be limited as permitted by law, and the Company will tell you so before purchase. Payment details such as card or bank account numbers are handled directly by each platform; the Company does not collect or store them. The Company uses a purchase management service (RevenueCat) to verify and restore purchases.",
+                    ),
+                    koEn(
+                        "구매한 상품이 정상적으로 제공되지 않은 경우 이용자는 먼저 서비스의 구매 복원을 이용하고, 해결되지 않으면 구매한 플랫폼의 고객지원 또는 contact@diskfactory.app으로 문의할 수 있습니다. 회사는 확인에 필요한 최소한의 주문번호나 거래 식별정보를 요청할 수 있습니다.",
+                        "If a purchased product is not delivered properly, first use Restore Purchases in the Service; if that does not help, contact the platform's support or contact@diskfactory.app. The Company may ask for the minimum order or transaction details needed to verify the purchase.",
+                    ),
+                    koEn(
+                        "환불이 이루어지면 프리미엄 혜택(추가 용병과 직업, 보상 2배, 광고 제거)이 회수됩니다. 이미 받은 게임 내 보상과 진행 기록은 그대로 유지됩니다.",
+                        "If a purchase is refunded, the Premium benefits (additional mercenaries and jobs, doubled rewards and no ads) are removed. Rewards already received and game progress are kept.",
+                    ),
+                    koEn(
+                        "회사가 서비스를 종료하는 경우 종료일 최소 30일 전에 서비스 안에서 안내합니다.",
+                        "If the Company ends the Service, it will announce this in the Service at least 30 days before the end date.",
+                    ),
+                ],
+            },
+            {
+                kind: "user_conduct",
+                title: koEn("7. 이용자의 의무", "7. User Obligations"),
+                paragraphs: [
+                    koEn(
+                        "이용자는 관계 법령, 본 약관, 플랫폼 정책, 서비스 내 안내 및 다른 사람의 권리를 준수해야 합니다.",
+                        "You must comply with applicable law, these Terms, platform policies, in-Service notices and the rights of others.",
+                    ),
+                ],
+                bullets: [
+                    koEn(
+                        "서비스 또는 콘텐츠를 무단 복제, 배포, 판매, 임대하거나 영리 목적으로 이용하는 행위",
+                        "Copying, distributing, selling or renting the Service or its content without permission, or using it for commercial purposes",
+                    ),
+                    koEn(
+                        "버그, 취약점, 자동화 도구, 변조 프로그램 등을 이용하여 결제나 광고 보상을 부정하게 얻거나 서비스의 정상 운영을 방해하는 행위",
+                        "Using bugs, vulnerabilities, automation tools or modified programs to obtain purchases or ad rewards illegitimately or to disrupt the Service",
+                    ),
+                    koEn(
+                        "서비스, 서버, 플랫폼 또는 다른 사람의 기기와 정보에 무단으로 접근하거나 접근을 시도하는 행위",
+                        "Accessing or attempting to access the Service, servers, platforms or other people's devices and information without authorization",
+                    ),
+                    koEn(
+                        "회사를 사칭하거나 타인의 권리, 명예, 개인정보 또는 지식재산권을 침해하는 행위",
+                        "Impersonating the Company or infringing the rights, reputation, privacy or intellectual property of others",
+                    ),
+                    koEn(
+                        "그 밖에 관계 법령이나 선량한 풍속 및 사회질서에 반하는 행위",
+                        "Any other conduct that violates applicable law or public order and morals",
+                    ),
+                ],
+            },
+            {
+                kind: "enforcement",
+                title: koEn("8. 이용 제한", "8. Restrictions"),
+                paragraphs: [
+                    koEn(
+                        "이용자가 본 약관이나 관계 법령을 위반하거나 서비스의 안전과 정상 운영을 해치는 경우 회사는 사전 통지 후 해당 기능의 이용 제한, 부정하게 얻은 혜택의 회수 또는 기타 필요한 조치를 할 수 있습니다. 긴급한 보안 대응, 피해 확산 방지 또는 법령상 의무 이행이 필요한 경우에는 사후에 통지할 수 있습니다.",
+                        "If you violate these Terms or the law, or harm the safety or normal operation of the Service, the Company may, after prior notice, restrict the relevant features, revoke benefits obtained illegitimately or take other necessary measures. Notice may be given afterward when urgent security action, damage prevention or legal obligations require it.",
+                    ),
+                    koEn(
+                        "이용자는 회사의 조치에 이의가 있는 경우 contact@diskfactory.app으로 사유와 관련 자료를 제출할 수 있으며, 회사는 합리적인 기간 내에 검토 결과를 안내합니다.",
+                        "If you disagree with a measure, you may send your reasons and supporting materials to contact@diskfactory.app, and the Company will respond within a reasonable period.",
+                    ),
+                ],
+            },
+            {
+                kind: "ip",
+                title: koEn("9. 지식재산권", "9. Intellectual Property"),
+                paragraphs: [
+                    koEn(
+                        "서비스와 회사가 제공하는 게임, 소프트웨어, 그래픽, 캐릭터, 음악, 효과음, 문구, 상표 및 기타 콘텐츠에 관한 지식재산권은 회사 또는 정당한 권리자에게 귀속됩니다.",
+                        "Intellectual property rights in the Service and the game, software, graphics, characters, music, sound effects, text, trademarks and other content provided by the Company belong to the Company or the rightful owners.",
+                    ),
+                    koEn(
+                        "회사는 이용자에게 본 약관을 준수하는 조건으로 개인적이고 비상업적인 오락 목적에 한정된 비독점적, 양도 불가능하고 철회 가능한 서비스 이용권을 부여합니다. 이용자는 회사 또는 권리자의 사전 허락 없이 콘텐츠를 복제, 수정, 배포, 전송, 판매, 역설계하거나 2차적 저작물을 작성할 수 없습니다. 다만 관계 법령이 명시적으로 허용하는 경우는 예외로 합니다.",
+                        "Subject to these Terms, the Company grants you a non-exclusive, non-transferable, revocable license to use the Service for personal, non-commercial entertainment. You may not copy, modify, distribute, transmit, sell, reverse engineer or create derivative works from the content without prior permission, except where the law expressly allows.",
+                    ),
+                ],
+            },
+            {
+                kind: "privacy",
+                title: koEn("10. 개인정보 보호", "10. Privacy"),
+                paragraphs: [
+                    koEn(
+                        "회사는 관계 법령과 별도로 공개하는 '주사위 용병단 개인정보처리방침'에 따라 개인정보를 처리합니다. 개인정보처리방침은 본 약관과 함께 서비스 또는 회사 웹페이지에서 확인할 수 있습니다.",
+                        "The Company processes personal information under applicable law and the separately published Dice Mercenaries Privacy Policy, which is available in the Service and on the Company website along with these Terms.",
+                    ),
+                ],
+            },
+            {
+                kind: "third_party",
+                title: koEn("11. 제3자 플랫폼 및 서비스", "11. Third-Party Platforms and Services"),
+                paragraphs: [
+                    koEn(
+                        "서비스는 Google Play, App Store, 토스, Google AdMob, Firebase, RevenueCat 등 제3자 플랫폼이나 서비스와 연결될 수 있습니다. 제3자가 직접 제공하는 기능에는 해당 사업자의 약관과 개인정보처리방침이 적용됩니다.",
+                        "The Service may connect to third-party platforms and services such as Google Play, the App Store, Toss, Google AdMob, Firebase and RevenueCat. Features provided directly by third parties are subject to their own terms and privacy policies.",
+                    ),
+                    koEn(
+                        "회사는 제3자 서비스의 장애, 정책 변경 또는 제공 중단으로 서비스의 일부 기능을 변경하거나 중단할 수 있습니다. 다만 회사의 고의 또는 과실로 이용자에게 손해가 발생한 경우에는 관계 법령에 따른 책임을 부담합니다.",
+                        "The Company may change or stop some features because of outages, policy changes or discontinuation of third-party services. The Company remains liable under applicable law for damage caused by its intent or negligence.",
+                    ),
+                ],
+            },
+            {
+                kind: "changes",
+                title: koEn("12. 약관의 변경", "12. Changes to These Terms"),
+                paragraphs: [
+                    koEn(
+                        "회사는 관계 법령을 위반하지 않는 범위에서 본 약관을 변경할 수 있습니다. 변경하는 경우 적용일, 변경 내용 및 변경 사유를 원칙적으로 적용일 7일 전부터 서비스 또는 회사 웹페이지에 안내합니다.",
+                        "The Company may change these Terms within the limits of applicable law. It will announce the effective date, changes and reasons in the Service or on its website, in principle at least 7 days in advance.",
+                    ),
+                    koEn(
+                        "이용자에게 불리하거나 권리·의무에 중대한 영향을 주는 변경은 원칙적으로 적용일 30일 전부터 안내합니다. 관계 법령상 별도의 동의가 필요한 변경은 적법한 방법으로 동의를 받습니다.",
+                        "Changes that are unfavorable to you or significantly affect your rights and obligations will in principle be announced 30 days in advance, and consent will be obtained where the law requires it.",
+                    ),
+                    koEn(
+                        "이용자가 변경 약관의 적용일 이후에도 서비스를 계속 이용하는 경우 변경 약관에 동의한 것으로 볼 수 있습니다. 이용자는 변경 약관에 동의하지 않는 경우 서비스 이용을 중단하고 앱을 삭제할 수 있습니다.",
+                        "If you keep using the Service after the effective date, you may be deemed to have agreed to the changed Terms. If you do not agree, you may stop using the Service and uninstall the app.",
+                    ),
+                ],
+            },
+            {
+                kind: "liability",
+                title: koEn("13. 책임 및 보증의 범위", "13. Liability and Warranties"),
+                paragraphs: [
+                    koEn(
+                        "회사는 관련 법령이 허용하는 범위에서 서비스를 현재 상태로 제공하며, 모든 기기와 환경에서 서비스가 항상 중단이나 오류 없이 동작하거나 이용자의 모든 기대를 충족한다고 보증하지 않습니다.",
+                        "To the extent permitted by law, the Company provides the Service as is and does not warrant that it will always run without interruption or error on every device and environment, or meet every expectation.",
+                    ),
+                    koEn(
+                        "천재지변, 통신망 장애, 플랫폼 장애, 이용자의 기기나 관리상 문제 또는 회사가 합리적으로 통제하기 어려운 사유로 발생한 손해에 대하여 회사는 고의 또는 과실이 없는 한 책임을 지지 않습니다.",
+                        "Absent intent or negligence, the Company is not liable for damage caused by natural disasters, network or platform failures, problems with your device or its management, or other causes beyond its reasonable control.",
+                    ),
+                    koEn(
+                        "본 약관의 어떠한 내용도 소비자 보호 등 강행 법규에 따라 회사가 부담하는 책임을 배제하거나 부당하게 제한하지 않습니다.",
+                        "Nothing in these Terms excludes or unfairly limits liability the Company bears under mandatory laws such as consumer protection laws.",
+                    ),
+                ],
+            },
+            {
+                kind: "law",
+                title: koEn("14. 준거법 및 분쟁 해결", "14. Governing Law and Disputes"),
+                paragraphs: [
+                    koEn(
+                        "본 약관은 대한민국 법률을 준거법으로 합니다. 회사와 이용자는 서비스와 관련한 분쟁을 원만하게 해결하기 위해 성실히 협의합니다.",
+                        "These Terms are governed by the laws of the Republic of Korea. The Company and you will negotiate in good faith to resolve disputes about the Service.",
+                    ),
+                    koEn(
+                        "협의로 해결되지 않는 분쟁의 관할은 민사소송법 등 관계 법령이 정한 절차에 따릅니다. 이용자는 관계 법령에 따라 소비자분쟁조정 등 이용 가능한 분쟁 해결 절차를 이용할 수 있습니다.",
+                        "Jurisdiction over disputes not resolved by negotiation follows the Korean Civil Procedure Act and other applicable law. You may also use available procedures such as consumer dispute mediation.",
+                    ),
+                ],
+            },
+            {
+                kind: "contact",
+                title: koEn("15. 회사 정보 및 문의", "15. Company Information and Contact"),
+                paragraphs: [
+                    koEn("회사: 디스크팩토리(DiskFactory)", "Company: DiskFactory"),
+                    koEn(
+                        "주소: 서울특별시 마포구 월드컵로 196, B105-E176호",
+                        "Address: B105-E176, 196 World Cup-ro, Mapo-gu, Seoul, Republic of Korea",
+                    ),
+                    koEn("이메일: contact@diskfactory.app", "Email: contact@diskfactory.app"),
+                ],
+            },
+        ],
+    },
     {
         slug: "alrokchagok-macaron",
         appName: koOnly("알록차곡 마카롱 : 컬러 소트"),
+        projectId: "alrokchagok-macaron",
         privacySlug: "alrokchagok-macaron",
         supportedLocales: ["ko"],
         summary: koOnly("디스크팩토리가 제공하는 '알록차곡 마카롱 : 컬러 소트'의 서비스 이용조건과 회사 및 이용자의 권리·의무를 정합니다."),
